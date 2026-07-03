@@ -44,8 +44,7 @@ The `convexpi` package is deterministic given a seed — every student in a coho
 ## Get started
 
 - [Quickstart](quickstart.md) — install, run the Arena demo, grade a strategy
-- [Launch Checklist](LAUNCH.md) — PyPI publish, GitHub org, seed script, Vercel deploy
+- [Missions](missions/index.md) — the nine-mission course (Python, R, and Julia)
+- [Lectures](lectures.md) — short, runnable explainers behind the missions
 - [Instructor Guide](instructor_guide.md) — week-by-week schedule, grading rubric, deployment checklist
 - [Mission 1](missions/mission-01.md) — the overfitting game
-- [Architecture](platform-architecture.md) — how everything fits together
-- [Roadmap](ROADMAP.md) — phased backlog and feature status

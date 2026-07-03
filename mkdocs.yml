@@ -58,9 +58,11 @@ nav:
     - "Mission 1: Overfitting Game": missions/mission-01.md
     - "Mission 2: Market Maker": missions/mission-02.md
     - "Mission 3: Alpha Discovery": missions/mission-03.md
-  - Platform:
-    - Architecture: platform-architecture.md
-    - Design Notes: design.md
-    - Roadmap: ROADMAP.md
-    - Ideas: ideas.md
-  - Deployment: deployment.md
+    - "Mission 4: Strategy Library": missions/mission-04.md
+    - "Mission 5: Real Data": missions/mission-05.md
+    - "Mission 6: Advanced Agents": missions/mission-06.md
+    - "Mission 7: Queue Dynamics": missions/mission-07.md
+    - "Mission 8: Cost of Trading": missions/mission-08.md
+    - "Mission 9: Pairs Trading": missions/mission-09.md
+  - Lectures: lectures.md
+  - Instructor guide: instructor_guide.md
