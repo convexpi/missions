@@ -1,4 +1,4 @@
-# Instructor Guide — FIN 4850: Quantitative Finance Lab
+# Instructor Guide — Quantitative Finance Lab
 
 *ConvexPi platform, Fall 2026*
 
@@ -6,7 +6,7 @@
 
 ## Course Overview
 
-FIN 4850 is a hands-on quantitative finance course built around two platform components:
+This is a hands-on quantitative finance course built around two platform components:
 
 - **The Lab** — a synthetic equity market where students discover alpha signals, build multi-factor strategies, and submit them to an automated grader
 - **The Arena** — a live limit order book where students deploy algorithmic agents and compete in real time
