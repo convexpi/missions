@@ -2,11 +2,22 @@
 
 ## Install
 
+The fastest path — install the published package:
+
+```bash
+pip install convexpi-lab      # imported as `convexpi`
+```
+
+Or work from source:
+
 ```bash
 git clone https://github.com/convexpi/lab.git
-cd aiinfinance
+cd lab
 pip install -e .
 ```
+
+Prefer R or Julia? Everything below has an equivalent — see the
+[SDKs page](https://www.convexpi.ai/sdks) for the `convexpi` (R) and `ConvexPi.jl` (Julia) clients.
 
 ## Run the Arena demo
 
@@ -25,6 +36,8 @@ python examples/lab_demo.py
 ```
 
 ## Run the Arena server (local)
+
+The server lives in the [`arena`](https://github.com/convexpi/arena) repo (`pip install` it or clone it):
 
 ```bash
 convexpi-server                            # WebSocket on :8765, health check on :8766
@@ -77,8 +90,11 @@ Output includes IS/OOS Sharpe, overfitting ratio, max drawdown, annualized retur
 
 ## Run the web app (local)
 
+The web application lives in the [`platform`](https://github.com/convexpi/platform) repo, under `web/`:
+
 ```bash
-cd web
+git clone https://github.com/convexpi/platform.git
+cd platform/web
 cp .env.local.example .env.local   # fill in Supabase credentials
 npm install
 npm run dev -- --port 3001
@@ -104,9 +120,9 @@ The worker polls Supabase for `pending` submissions, runs them in a subprocess s
 ## Run tests
 
 ```bash
-# Python tests (316 total)
+# Python tests (in the lab repo)
 pytest tests/ -v
 
-# Web tests (100 total)
-cd web && npx vitest run
+# Web tests (in the platform repo)
+cd platform/web && npx vitest run
 ```

@@ -11,7 +11,7 @@ FIN 4850 is a hands-on quantitative finance course built around two platform com
 - **The Lab** — a synthetic equity market where students discover alpha signals, build multi-factor strategies, and submit them to an automated grader
 - **The Arena** — a live limit order book where students deploy algorithmic agents and compete in real time
 
-The six missions scaffold students from first principles (overfitting) through professional-level topics (optimal market making, real-data factor research). Each mission is a self-contained Jupyter notebook; students submit strategies through the web platform.
+The nine missions scaffold students from first principles (overfitting) through professional-level topics (optimal market making, realistic microstructure, optimal execution, statistical arbitrage). Each mission is a self-contained notebook — available in Python, R, and Julia — and students submit strategies through the web platform.
 
 ---
 
@@ -19,19 +19,19 @@ The six missions scaffold students from first principles (overfitting) through p
 
 | Week | Mission | Topic | Arena session |
 |------|---------|-------|---------------|
-| 1 | — | Setup + Python review | — |
-| 2 | **Mission 1** | Overfitting game | — |
-| 3 | Mission 1 continued | Grade reports, IC analysis | — |
-| 4 | **Mission 2** | Naive market maker | Open session (ungraded) |
-| 5 | Mission 2 continued | Inventory management | Graded season 1 |
-| 6 | **Mission 3** | Alpha discovery | — |
-| 7 | Mission 3 continued | FDR, walk-forward | — |
-| 8 | **Mission 4** | Strategy library | — |
-| 9 | Mission 4 continued | IC-weighted composites | Season 1 ends, Season 2 opens |
-| 10 | **Mission 5** | Real-data Lab | — |
-| 11 | Mission 5 continued | Factor decay, macro regimes | — |
-| 12 | **Mission 6** | Advanced Arena agents | Graded Season 2 |
-| 13 | Mission 6 continued | Grand tournament | — |
+| 1 | — | Setup + Python/R/Julia review | — |
+| 2 | **Mission 1** | Overfitting game; grade reports, IC analysis | — |
+| 3 | **Mission 2** | Naive market maker | Open session (ungraded) |
+| 4 | **Mission 3** | Alpha discovery; FDR, walk-forward | — |
+| 5 | **Mission 4** | Strategy library; IC-weighted composites | Graded Season 1 |
+| 6 | **Mission 5** | Real-data Lab | — |
+| 7 | Mission 5 continued | Factor decay, macro regimes | — |
+| 8 | **Mission 6** | Advanced Arena agents | Season 1 ends, Season 2 opens |
+| 9 | **Mission 7** | Queue dynamics — the realistic (L3) exchange | Graded L3 session |
+| 10 | **Mission 8** | Cost of trading — optimal execution (Almgren-Chriss) | — |
+| 11 | **Mission 9** | Pairs trading — statistical arbitrage | — |
+| 12 | Independent project | Research + build | Graded Season 2 |
+| 13 | Independent project | Grand tournament | — |
 | 14 | — | Final presentations | Season 2 ends |
 
 ---
@@ -69,7 +69,7 @@ The six missions scaffold students from first principles (overfitting) through p
 
 All mission notebooks have an "Open in Colab" badge. Verify:
 - [ ] The badge URLs point to the correct GitHub branch
-- [ ] `pip install convexpi` succeeds in a fresh Colab session
+- [ ] `pip install convexpi-lab` succeeds in a fresh Colab session (R/Julia notebooks install their own client)
 - [ ] yfinance is available in Colab (Mission 5 needs it: `pip install yfinance`)
 
 ---
@@ -124,7 +124,7 @@ Each mission has a Jupyter notebook with clearly marked challenge sections. Asse
 | Overfitting ratio > 0.7 | 20% | OOS/IS Sharpe ratio — penalizes in-sample overfit |
 | Written analysis | 20% | Student explains *why* their approach works (or fails) |
 
-For missions without a grader submission (Missions 2, 6): assess notebook quality, correct use of the Arena API, and completeness of challenge solutions.
+For the Arena missions without a Lab grader submission (Missions 2, 6, 7): assess notebook quality, correct use of the Arena API, and completeness of challenge solutions.
 
 ### Arena Season (30% of grade)
 
@@ -179,9 +179,9 @@ and commit the updated JSON. The GitHub Actions cron (`0 4 1 * *`) does this mon
 
 ### Adding a new mission
 
-1. Create `missions/mission_07_*/notebook.ipynb` following the existing structure
+1. Create `missions/mission_10_*/notebook.ipynb` following the existing structure
 2. Add an "Open in Colab" badge in the first cell
-3. Add the mission to the table in `README.md` and `docs/ROADMAP.md`
+3. Add the mission to the table in `README.md`, `docs/missions/index.md`, and the `mkdocs.yml` nav
 
 ### Adding a new strategy to the library
 
@@ -228,5 +228,5 @@ After the final Arena season ends:
 ## Contact and Support
 
 - **GitHub Issues:** [github.com/convexpi/lab/issues](https://github.com/convexpi/lab/issues)
-- **Platform docs:** `docs/` directory — quickstart, deployment guide, architecture
-- **Test suite:** `pytest tests/ -v` (316 tests) and `cd web && npx vitest run` (93 tests)
+- **Platform docs:** the `docs/` directory — quickstart, the nine missions, lectures, and this instructor guide
+- **Test suite:** `pytest tests/ -v` (in the `lab` repo) and `cd platform/web && npx vitest run` (in the `platform` repo)

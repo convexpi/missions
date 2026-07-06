@@ -11,6 +11,12 @@ The notebooks live in `missions/` in the repo and can be opened in Google Colab 
 | 1 | [Overfitting Game](mission-01.md) | IS vs OOS Sharpe | Grid-search trap, grade report interpretation |
 | 2 | [Market Maker](mission-02.md) | Inventory risk | Adverse selection, PnL attribution |
 | 3 | [Alpha Discovery](mission-03.md) | Signal validation | IC analysis, FDR correction, walk-forward |
+| 4 | [Strategy Library](mission-04.md) | Multi-factor composites | Combining signals, IC-weighting |
+| 5 | [Real Data](mission-05.md) | Out-of-sample on real markets | Factor decay, macro regimes, yfinance |
+| 6 | [Advanced Agents](mission-06.md) | Optimal market making | Inventory-aware quoting, adverse selection |
+| 7 | [Queue Dynamics](mission-07.md) | Realistic microstructure (L3) | Queue position, latency, the cancel race |
+| 8 | [Cost of Trading](mission-08.md) | Optimal execution | Market impact vs. timing risk, Almgren-Chriss |
+| 9 | [Pairs Trading](mission-09.md) | Statistical arbitrage | Cointegration, mean reversion, spread trading |
 
 ## Design principles
 

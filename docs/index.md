@@ -10,7 +10,7 @@ ConvexPi gives students a place to run real trading strategies against a realist
 
 ### Arena
 
-A discrete-time limit-order-book exchange simulator. Students write Python agents, connect over WebSocket, and compete against a background population of noise traders, market makers, momentum traders, and an informed trader with private fundamental information.
+A discrete-time limit-order-book exchange simulator. Students write agents in Python, R, or Julia, connect over WebSocket, and compete against a background population of noise traders, market makers, momentum traders, and an informed trader with private fundamental information.
 
 Instructors can trigger volatility shocks mid-session to test student risk management. Risk limits and survival scoring are enforced automatically.
 
