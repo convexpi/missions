@@ -1,0 +1,1881 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Open-source quantitative finance education platform — Arena exchange + Lab backtester + web leaderboard">
+      
+      
+      
+        <link rel="canonical" href="https://convexpi.github.io/missions/instructor_guide/">
+      
+      
+        <link rel="prev" href="../lectures/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Instructor guide - ConvexPi</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#instructor-guide-quantitative-finance-lab" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ConvexPi" class="md-header__button md-logo" aria-label="ConvexPi" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ConvexPi
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Instructor guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/convexpi/missions" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    convexpi/missions
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../quickstart/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Quickstart
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../missions/" class="md-tabs__link">
+          
+  
+  
+  Missions
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../lectures/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Lectures
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Instructor guide
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ConvexPi" class="md-nav__button md-logo" aria-label="ConvexPi" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ConvexPi
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/convexpi/missions" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    convexpi/missions
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Missions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Missions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../missions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../missions/mission-01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 1: Overfitting Game
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../missions/timing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab exercise 2: Industry timing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../missions/mission-02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 2: Market Maker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../missions/mission-03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 3: Alpha Discovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../missions/mission-04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 4: Strategy Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../missions/mission-05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 5: Real Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../missions/mission-06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 6: Advanced Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../missions/mission-07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 7: Queue Dynamics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../missions/mission-08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 8: Cost of Trading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../missions/mission-09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mission 9: Pairs Trading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lectures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lectures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instructor guide
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instructor guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#course-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Course Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#suggested-14-week-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suggested 14-Week Schedule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#second-assessed-lab-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Second assessed Lab exercise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pre-semester-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-Semester Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#platform-features-for-instructors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Platform Features for Instructors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Platform Features for Instructors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mission-1-private-assignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mission 1 private assignment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optional-lesson-observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional lesson observations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instructor-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instructor Dashboard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arena-season-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arena Season Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-cohort-planted-alpha-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-Cohort Planted Alpha Config
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grading-rubric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grading Rubric
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Grading Rubric">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mission-assignments-70-of-grade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mission assignments (70% of grade)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arena-season-30-of-grade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arena Season (30% of grade)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-student-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Student Issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common Student Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#my-strategy-has-high-is-sharpe-but-fails-oos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "My strategy has high IS Sharpe but fails OOS"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-grader-returned-an-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "The grader returned an error"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#my-arena-agent-disconnects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "My Arena agent disconnects"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-cant-connect-to-the-arena" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "I can't connect to the Arena"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-anomaly-graveyard-seasons-page-isnt-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "The Anomaly Graveyard / Seasons page isn't loading"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extending-the-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extending the Platform
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Extending the Platform">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-new-mission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a new mission
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-new-strategy-to-the-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a new strategy to the library
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-new-arena-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a new Arena agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adjusting-the-graders-planted-alphas-globally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adjusting the grader's planted alphas globally
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#semester-debrief-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Semester Debrief Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contact-and-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contact and Support
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#course-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Course Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#suggested-14-week-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suggested 14-Week Schedule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#second-assessed-lab-exercise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Second assessed Lab exercise
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pre-semester-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pre-Semester Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#platform-features-for-instructors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Platform Features for Instructors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Platform Features for Instructors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mission-1-private-assignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mission 1 private assignment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optional-lesson-observations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional lesson observations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instructor-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instructor Dashboard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arena-season-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arena Season Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#per-cohort-planted-alpha-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-Cohort Planted Alpha Config
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grading-rubric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Grading Rubric
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Grading Rubric">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mission-assignments-70-of-grade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mission assignments (70% of grade)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arena-season-30-of-grade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arena Season (30% of grade)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-student-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Student Issues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common Student Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#my-strategy-has-high-is-sharpe-but-fails-oos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "My strategy has high IS Sharpe but fails OOS"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-grader-returned-an-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "The grader returned an error"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#my-arena-agent-disconnects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "My Arena agent disconnects"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i-cant-connect-to-the-arena" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "I can't connect to the Arena"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-anomaly-graveyard-seasons-page-isnt-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        "The Anomaly Graveyard / Seasons page isn't loading"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extending-the-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extending the Platform
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Extending the Platform">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-new-mission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a new mission
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-new-strategy-to-the-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a new strategy to the library
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adding-a-new-arena-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding a new Arena agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adjusting-the-graders-planted-alphas-globally" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adjusting the grader's planted alphas globally
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#semester-debrief-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Semester Debrief Recommendations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contact-and-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contact and Support
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="instructor-guide-quantitative-finance-lab">Instructor Guide — Quantitative Finance Lab<a class="headerlink" href="#instructor-guide-quantitative-finance-lab" title="Permanent link">&para;</a></h1>
+<p>Start with the <a href="../missions/mission-01/">Mission 1 assignment</a>, <a href="https://www.convexpi.ai/course/mission-1/student.zip">student packet</a> and <a href="https://www.convexpi.ai/course/mission-1/instructor.pdf">instructor guide with rubric</a>. The paper exercise works without a classroom or network. Use a private room for a graded attempt only after the instructor rehearsal succeeds.</p>
+<hr />
+<h2 id="course-overview">Course Overview<a class="headerlink" href="#course-overview" title="Permanent link">&para;</a></h2>
+<p>This is a hands-on quantitative finance course built around two platform components:</p>
+<ul>
+<li><strong>The Lab</strong> — a synthetic equity market where students discover alpha signals, build multi-factor strategies, and submit them to an automated grader</li>
+<li><strong>The Arena</strong> — a live limit order book where students deploy algorithmic agents and compete in real time</li>
+</ul>
+<p>The nine missions scaffold students from first principles (overfitting) through professional-level topics (optimal market making, realistic microstructure, optimal execution, statistical arbitrage). Each mission is a self-contained notebook — available in Python, R, and Julia — and students submit strategies through the web platform.</p>
+<hr />
+<h2 id="suggested-14-week-schedule">Suggested 14-Week Schedule<a class="headerlink" href="#suggested-14-week-schedule" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Mission</th>
+<th>Topic</th>
+<th>Arena session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>—</td>
+<td>Setup + Python/R/Julia review</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Mission 1</strong></td>
+<td>Overfitting game; grade reports, IC analysis</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Mission 2</strong></td>
+<td>Naive market maker</td>
+<td>Open session (ungraded)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Mission 3</strong></td>
+<td>Alpha discovery; FDR, walk-forward</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Mission 4</strong></td>
+<td>Strategy library; IC-weighted composites</td>
+<td>Graded Season 1</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Mission 5</strong></td>
+<td>Real-data Lab</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Mission 5 continued</td>
+<td>Factor decay, macro regimes</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Mission 6</strong></td>
+<td>Advanced Arena agents</td>
+<td>Season 1 ends, Season 2 opens</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Mission 7</strong></td>
+<td>Queue dynamics — the realistic (L3) exchange</td>
+<td>Graded L3 session</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Mission 8</strong></td>
+<td>Cost of trading — optimal execution (Almgren-Chriss)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Mission 9</strong></td>
+<td>Pairs trading — statistical arbitrage</td>
+<td>—</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Independent project</td>
+<td>Research + build</td>
+<td>Graded Season 2</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Independent project</td>
+<td>Grand tournament</td>
+<td>—</td>
+</tr>
+<tr>
+<td>14</td>
+<td>—</td>
+<td>Final presentations</td>
+<td>Season 2 ends</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="second-assessed-lab-exercise">Second assessed Lab exercise<a class="headerlink" href="#second-assessed-lab-exercise" title="Permanent link">&para;</a></h2>
+<p>After Mission 1, allow 15–20 minutes for <a href="../missions/timing/">industry momentum timing</a>. Give learners the assignment link only. Use the <a href="https://github.com/convexpi/missions/blob/main/assessment/industry-timing.md">worked answer, rubric and five-person trial procedure</a> after collecting their reports. Score the dated evidence and the limitation even if a learner initially predicted the wrong result.</p>
+<hr />
+<h2 id="pre-semester-checklist">Pre-Semester Checklist<a class="headerlink" href="#pre-semester-checklist" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Download the packet before class. Print the assignment single-sided and keep the sample report separate until students record their prediction.</li>
+<li>Decide whether this is paper practice, a notebook exercise or a private graded assignment. Verify the notebook version and keep its two submission switches off during practice.</li>
+<li>For graded use, confirm that the platform operator has completed the <a href="https://github.com/convexpi/platform/blob/main/scripts/RELEASE.md">release checks</a>. Rehearse enrollment, a valid grade, a written explanation and an accurate export in a separate room.</li>
+<li>Give students a private hand-in channel and explain the fallback. Record setup time and in-class assistance separately.</li>
+</ul>
+<hr />
+<h2 id="platform-features-for-instructors">Platform Features for Instructors<a class="headerlink" href="#platform-features-for-instructors" title="Permanent link">&para;</a></h2>
+<h3 id="mission-1-private-assignment">Mission 1 private assignment<a class="headerlink" href="#mission-1-private-assignment" title="Permanent link">&para;</a></h3>
+<ol>
+<li>In <strong>Dashboard → New classroom</strong>, select <strong>Assign Mission 1</strong> before creating the room. Use a fresh classroom for each group. The room fixes its evaluation market at creation and links every official strategy to this assignment. Existing rooms keep their previous settings.</li>
+<li>Share the invitation with the class. Save any UTC dates, then open the room. Use <strong>Preview as student</strong> to check the form without submitting.</li>
+<li>Have students compare both frozen strategies locally with <code>SEND = False</code>. Ask them to record a prediction, the selected feature, how many variants they tried and the expected cost of turnover before viewing the practice holdout. Keep these notes with the notebook.</li>
+<li>Ask for one chosen strategy via the classroom editor or the Python notebook. For the notebook, run the room’s destination lines before 5A and verify the displayed address. Set the API key privately. Enable sending in only the chosen cell. Every scored revision adds an attempt.</li>
+<li>Ask students to write a response beside the saved report. They can explain a saved result after the room closes. Responses are visible to the student and room owner. Deleting a report removes the response.</li>
+<li>Open <strong>Assignment progress</strong> and download the private roster CSV. Each row represents one current student. Check failures and missing reports before assessing work. Counts of saved jobs, grades and explanations can decrease after deletion. Scored attempts include deleted results. Local practice never enters the roster.</li>
+</ol>
+<p>For this assignment, assess reproducible implementation (30%), validation design (25%), interpretation of uncertainty and costs (25%) and a justified follow-up experiment (20%). A negative hidden score can earn full credit. Read the explanation in the instructor view. The CSV omits prose and code.</p>
+<h3 id="optional-lesson-observations">Optional lesson observations<a class="headerlink" href="#optional-lesson-observations" title="Permanent link">&para;</a></h3>
+<p>Ask permission before observing. Explain the account link, timing, help log, categories, second exercise and when you will remove the records. Use <strong>Rehearsal</strong> for staff testing. Keep the private roster separate from observation downloads.</p>
+<ol>
+<li>Start the clock in <strong>Observe lesson</strong> when giving the task, before sign-up. Link the student once enrolled and before submission. Record the first obstacle and time each intervention. End the observation even if the learner leaves before signing up.</li>
+<li>Review the saved explanation for a plausible reason a strong training result could fail and one concrete next test. Record whether the student made a prediction before seeing results. The prediction can be wrong.</li>
+<li>If you offer <a href="../missions/timing/">industry timing</a>, record whether it was assigned or voluntary. After verifying the submitted comparison and explanation, enter the original hand-in time in UTC. Use <strong>Not offered</strong> for learners who received no opportunity. Use <strong>Unknown</strong> when evidence is missing.</li>
+<li>In <strong>Review first obstacles and compare groups</strong>, select your other Mission 1 classroom. Keep each group’s first-time starters in its own denominator. Look for a recurring obstacle before revising the lesson. Use a new room for a retest. Save the group totals privately, then erase observation records and downloads when the review ends.</li>
+</ol>
+<p>The proposed pilot targets are 80% opening a valid personal report unaided within 30 minutes, 70% providing both parts of the explanation and 50% completing the second exercise within 14 days when offered. These measures evaluate delivery and learning. They do not affect individual grades.</p>
+<h3 id="instructor-dashboard">Instructor Dashboard<a class="headerlink" href="#instructor-dashboard" title="Permanent link">&para;</a></h3>
+<p>For a general classroom, open <code>/dashboard/instructor/[cohort-slug]</code> to review the following.</p>
+<ul>
+<li><strong>Queue stats</strong> — pending/running/failed submissions, members with no submission</li>
+<li><strong>Student progress table</strong> — submission count, best OOS Sharpe, alphas found, last status</li>
+<li><strong>Submission log</strong> — full history with IS/OOS Sharpe and overfitting ratio per submission</li>
+</ul>
+<h3 id="arena-season-management">Arena Season Management<a class="headerlink" href="#arena-season-management" title="Permanent link">&para;</a></h3>
+<p>From the instructor dashboard, open the <strong>Seasons</strong> tab to:
+- Create a new season (give it a name and optional description)
+- End a season — this triggers an automatic Discord embed with the top-3 podium
+- View the public season archive at <code>/seasons</code></p>
+<p>Suggested schedule:
+- <strong>Season 1 (Weeks 4–9):</strong> open, ungraded — students build intuition
+- <strong>Season 2 (Weeks 12–14):</strong> graded — counts toward final grade</p>
+<h3 id="per-cohort-planted-alpha-config">Per-Cohort Planted Alpha Config<a class="headerlink" href="#per-cohort-planted-alpha-config" title="Permanent link">&para;</a></h3>
+<p>For a general classroom, configure <code>cohorts.market_config</code> before accepting any submissions. The Mission 1 assignment locks this setting. Here is a general classroom example.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">"planted_alphas"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="p">{</span><span class="nt">"feature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mom_1m"</span><span class="p">,</span><span class="w">  </span><span class="nt">"strength_bps"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">  </span><span class="nt">"halflife_days"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="nt">"start_day"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="p">{</span><span class="nt">"feature"</span><span class="p">:</span><span class="w"> </span><span class="s2">"val_bm"</span><span class="p">,</span><span class="w">  </span><span class="nt">"strength_bps"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">  </span><span class="nt">"halflife_days"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="nt">"start_day"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">}</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span>
+</code></pre></div>
+<p>The grader worker reads this at runtime. Use stronger alphas early in the semester (easier to discover), then reduce strength in later cohorts to increase difficulty.</p>
+<hr />
+<h2 id="grading-rubric">Grading Rubric<a class="headerlink" href="#grading-rubric" title="Permanent link">&para;</a></h2>
+<h3 id="mission-assignments-70-of-grade">Mission assignments (70% of grade)<a class="headerlink" href="#mission-assignments-70-of-grade" title="Permanent link">&para;</a></h3>
+<p>Use the <a href="#mission-1-private-assignment">Mission 1 criteria</a> for the private overfitting assignment. For other Lab missions, use the following general rubric.</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Weight</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correct implementation</td>
+<td>40%</td>
+<td>Code runs without errors; strategy interface matches spec</td>
+</tr>
+<tr>
+<td>OOS Sharpe &gt; 0</td>
+<td>20%</td>
+<td>Strategy earns positive risk-adjusted return on holdout data</td>
+</tr>
+<tr>
+<td>Overfitting ratio &gt; 0.7</td>
+<td>20%</td>
+<td>OOS/IS Sharpe ratio — penalizes in-sample overfit</td>
+</tr>
+<tr>
+<td>Written analysis</td>
+<td>20%</td>
+<td>Student explains <em>why</em> their approach works (or fails)</td>
+</tr>
+</tbody>
+</table>
+<p>For the Arena missions without a Lab grader submission (Missions 2, 6, 7): assess notebook quality, correct use of the Arena API, and completeness of challenge solutions.</p>
+<h3 id="arena-season-30-of-grade">Arena Season (30% of grade)<a class="headerlink" href="#arena-season-30-of-grade" title="Permanent link">&para;</a></h3>
+<p>Final mark-to-market PnL on Season 2 leaderboard, normalized:
+- Top 10%: A
+- Top 30%: B
+- Participated (positive PnL): C
+- Negative PnL or no participation: D/F</p>
+<hr />
+<h2 id="common-student-issues">Common Student Issues<a class="headerlink" href="#common-student-issues" title="Permanent link">&para;</a></h2>
+<h3 id="my-strategy-has-high-is-sharpe-but-fails-oos">"My strategy has high IS Sharpe but fails OOS"<a class="headerlink" href="#my-strategy-has-high-is-sharpe-but-fails-oos" title="Permanent link">&para;</a></h3>
+<p>Ask how many choices were made on training data, whether the same test period was used repeatedly and how much turnover cost. Compare the two Sharpe values and sample lengths. A ratio with a near-zero or negative denominator is difficult to interpret. One outcome cannot identify a cause.</p>
+<h3 id="the-grader-returned-an-error">"The grader returned an error"<a class="headerlink" href="#the-grader-returned-an-error" title="Permanent link">&para;</a></h3>
+<p>Check the status and report link before suggesting a retry. If a job is still running, use the paper report for discussion. For a failed job, review the visible error, strategy interface and output shape. Stop graded use if a completed job has no valid report. Ask the operator to reconcile it before any new attempt.</p>
+<h3 id="my-arena-agent-disconnects">"My Arena agent disconnects"<a class="headerlink" href="#my-arena-agent-disconnects" title="Permanent link">&para;</a></h3>
+<p>The Arena server requires a ping every 20 seconds. Have students check:
+- They're running <code>websockets &gt;= 11.0</code> (<code>pip install -q websockets</code>)
+- Their <code>on_tick</code> method doesn't block for longer than ~1 second
+- The Railway service hasn't hit its memory limit (check Railway logs)</p>
+<h3 id="i-cant-connect-to-the-arena">"I can't connect to the Arena"<a class="headerlink" href="#i-cant-connect-to-the-arena" title="Permanent link">&para;</a></h3>
+<p>Verify the health check is passing: <code>curl http://your-railway-url:8766/health</code>. If it fails, the Arena server may have crashed — check Railway logs and redeploy if necessary.</p>
+<h3 id="the-anomaly-graveyard-seasons-page-isnt-loading">"The Anomaly Graveyard / Seasons page isn't loading"<a class="headerlink" href="#the-anomaly-graveyard-seasons-page-isnt-loading" title="Permanent link">&para;</a></h3>
+<p>Both pages are server-rendered and read from static JSON files (<code>public/anomaly-stats.json</code>). If the file is missing or stale, run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>deploy/compute_anomaly_stats.py
+</code></pre></div>
+<p>and commit the updated JSON. The GitHub Actions cron (<code>0 4 1 * *</code>) does this monthly automatically.</p>
+<hr />
+<h2 id="extending-the-platform">Extending the Platform<a class="headerlink" href="#extending-the-platform" title="Permanent link">&para;</a></h2>
+<h3 id="adding-a-new-mission">Adding a new mission<a class="headerlink" href="#adding-a-new-mission" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Create <code>missions/mission_10_*/notebook.ipynb</code> following the existing structure</li>
+<li>Add an "Open in Colab" badge in the first cell</li>
+<li>Add the mission to the table in <code>README.md</code>, <code>docs/missions/index.md</code>, and the <code>mkdocs.yml</code> nav</li>
+</ol>
+<h3 id="adding-a-new-strategy-to-the-library">Adding a new strategy to the library<a class="headerlink" href="#adding-a-new-strategy-to-the-library" title="Permanent link">&para;</a></h3>
+<p>Strategies live in <code>src/convexpi/lab/strategies.py</code>. Each strategy is a class with an <code>on_day()</code> method:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyStrategy</span><span class="p">(</span><span class="n">Strategy</span><span class="p">):</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">on_day</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">day</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">prices</span><span class="p">,</span> <span class="n">portfolio</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="n">sig</span> <span class="o">=</span> <span class="n">features</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'mom_12m'</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">prices</span><span class="p">)))</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>        <span class="k">return</span> <span class="n">_ls_weights</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span>
+</code></pre></div>
+<p>Register it in the <code>STRATEGIES</code> dict at the bottom of the file. Add tests to <code>tests/lab/test_strategies.py</code>.</p>
+<h3 id="adding-a-new-arena-agent">Adding a new Arena agent<a class="headerlink" href="#adding-a-new-arena-agent" title="Permanent link">&para;</a></h3>
+<p>Agents live in <code>src/convexpi/arena/agents.py</code>. Extend <code>Agent</code> and override <code>on_tick()</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyAgent</span><span class="p">(</span><span class="n">Agent</span><span class="p">):</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">on_tick</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="n">MarketState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Order</span><span class="p">]:</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        <span class="o">...</span>
+</code></pre></div>
+<p>Export from <code>src/convexpi/arena/__init__.py</code> and add tests to <code>tests/arena/test_agents.py</code>.</p>
+<h3 id="adjusting-the-graders-planted-alphas-globally">Adjusting the grader's planted alphas globally<a class="headerlink" href="#adjusting-the-graders-planted-alphas-globally" title="Permanent link">&para;</a></h3>
+<p>Edit <code>src/convexpi/lab/synth.py</code> — the <code>PlantedAlpha</code> dataclass and the default alpha list in <code>SyntheticMarket.__init__</code>. Set <code>MARKET_SEED</code> on the grader worker Railway service to change the random seed across all submissions.</p>
+<hr />
+<h2 id="semester-debrief-recommendations">Semester Debrief Recommendations<a class="headerlink" href="#semester-debrief-recommendations" title="Permanent link">&para;</a></h2>
+<p>After the final Arena season ends:</p>
+<ol>
+<li><strong>Show the leaderboard trajectory</strong> — pull <code>arena_rankings</code> from Supabase and plot each student's PnL over the season</li>
+<li><strong>Reveal the planted alphas</strong> — show which features had the highest correlation with returns, and compare to what students actually discovered</li>
+<li><strong>Run the Anomaly Graveyard analysis live</strong> — <code>python deploy/compute_anomaly_stats.py</code> in class to show how real-world factor Sharpes decay post-publication</li>
+<li><strong>Compare Arena winners to Lab winners</strong> — often different students excel at different tasks. Discuss why market-making skill and alpha-discovery skill may be independent</li>
+</ol>
+<hr />
+<h2 id="contact-and-support">Contact and Support<a class="headerlink" href="#contact-and-support" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>GitHub Issues:</strong> <a href="https://github.com/convexpi/lab/issues">github.com/convexpi/lab/issues</a></li>
+<li><strong>Platform docs:</strong> the <code>docs/</code> directory — quickstart, the nine missions, lectures, and this instructor guide</li>
+<li><strong>Test suite:</strong> <code>pytest tests/ -v</code> (in the <code>lab</code> repo) and <code>cd platform/web &amp;&amp; npx vitest run</code> (in the <code>platform</code> repo)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
