@@ -1,9 +1,9 @@
 site_name: ConvexPi
 site_description: Open-source quantitative finance education platform — Arena exchange + Lab backtester + web leaderboard
-site_url: https://convexpi.ai/docs/
+site_url: https://convexpi.github.io/missions/
 repo_url: https://github.com/convexpi/missions
 repo_name: convexpi/missions
-edit_uri: edit/master/docs/
+edit_uri: edit/main/docs/
 
 docs_dir: docs
 
