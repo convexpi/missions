@@ -1,0 +1,25 @@
+ConvexPi   /   Mission 1   /   The Overfitting Game
+Use a course alias if required. Omit keys, invite codes and account details.
+
+BEFORE THE REVEAL
+Route (paper / notebook / classroom) and data version
+Which rule do you predict will win, and why?
+How many choices did each search have? What did each use to select a winner?
+Frozen rule, position sizes, data, rebalance interval and cost assumption
+Which rule should trade more? What would a 0.50 absolute weight change cost?
+
+AFTER THE REVEAL
+Source and number of scored returns on each side of the split
+Grid        training _____    holdout _____    holdout minus training _____
+Single      training _____    holdout _____    holdout minus training _____
+How did turnover and drawdown compare?
+What surprised you? Give a reason the training winner could disappoint on fresh data.
+If you submitted, record your own separate classroom result and explain it in the room.
+
+NEXT EXPERIMENT
+One change
+Controls to keep fixed
+Fresh evaluation sample
+What result would change your mind?
+
+Hand in this sheet and your frozen code or written procedure through the class channel.

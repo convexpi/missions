@@ -1,0 +1,19 @@
+ConvexPi   /   Course kit v1   /   Instructor copy
+
+Read Expansion-decision.md before scheduling a graded class. The release
+decision is to hold expansion. Practice materials can be used immediately.
+
+Give students student.zip, or print assignment.pdf single-sided and reveal
+page two after predictions. Keep instructor.pdf for marking and discussion.
+For plain text use instructor.md. No student records are included.
+
+After Mission 1, use the timing folder in student.zip. The worked answer,
+rubric and small trial procedure are in assessment/industry-timing.md.
+Run the trial summary from this extracted folder.
+
+    python scripts/timing_trials.py assessment/timing-trials.csv
+
+Use private working copies of the blank forms. Instructor-rehearsal.md
+covers setup and export. First-lesson-observations.md and Pilot-comparison.md
+cover the two groups. Release-recovery.json contains local synthetic evidence.
+Do not put classroom exports or API keys into the distribution archive.

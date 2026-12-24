@@ -238,7 +238,10 @@ Your strategy is an R function `on_day(day, features, prices, portfolio)` that r
 target weights. The grader runs it over the hidden holdout and reports your **OOS Sharpe**, plus
 which planted alphas you recovered.
 
-Create an API key at **convexpi.ai/settings/api-keys** (account menu → API keys) and set it below.
+Practice runs without an account. To submit, paste the printed function into your assigned
+room's editor and select the matching language. Each submission creates an attempt.
+For the SDK option, set `CONVEXPI_API_KEY` outside the notebook, enter your room slug
+below and uncomment only the attempt you want to send. Keep keys out of shared notebooks.
 
 ### 5A: Submit the grid-search "winner" (the overfit strategy)
 """))
@@ -260,16 +263,9 @@ cat(overfit_code)
 """))
 
 cells.append(code(r"""
-# Set your key once, then submit. Get one at https://www.convexpi.ai/settings/api-keys
-Sys.setenv(CONVEXPI_API_KEY = "cpk_...")    # <- your key
-if (nchar(Sys.getenv("CONVEXPI_API_KEY")) > 8 &&
-    Sys.getenv("CONVEXPI_API_KEY") != "cpk_...") {
-  submit("overfit-gridsearch-r", overfit_code)   # slug defaults to "demo-fall-2026"
-} else {
-  cat("No CONVEXPI_API_KEY set. Either set it above and re-run, or paste the code\n",
-      "printed in the previous cell into the web editor at\n",
-      "https://www.convexpi.ai/compete/demo-fall-2026/submit\n")
-}
+# Optional. Choose your assigned room before enabling a graded attempt.
+room <- ""
+# submit("overfit-gridsearch-r", overfit_code, slug=room)
 """))
 
 cells.append(md(r"""
@@ -290,12 +286,8 @@ on_day <- function(day, features, prices, portfolio) {
 }', best_feature)
 cat(principled_code)
 
-if (nchar(Sys.getenv("CONVEXPI_API_KEY")) > 8 &&
-    Sys.getenv("CONVEXPI_API_KEY") != "cpk_...") {
-  submit("principled-single-factor-r", principled_code)
-} else {
-  cat("\n(Set CONVEXPI_API_KEY above to submit, or paste into the web editor.)\n")
-}
+# Optional second attempt. Check your assignment's attempt limit first.
+# submit("principled-single-factor-r", principled_code, slug=room)
 """))
 
 cells.append(md(r"""

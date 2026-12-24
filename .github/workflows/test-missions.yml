@@ -9,8 +9,7 @@ on:
     paths:
       - 'missions/**'
       - 'starters/**'
-      - 'scripts/check_notebook_imports.py'
-      - 'scripts/check_multilang_notebooks.py'
+      - 'scripts/*.py'
       - '.github/workflows/test-missions.yml'
   pull_request:
   schedule:
@@ -46,8 +45,8 @@ jobs:
       - name: Validate R + Julia notebooks (JSON + per-cell parse)
         run: python scripts/check_multilang_notebooks.py
 
-  # Full end-to-end execution of every notebook (submit + live-connect cells stubbed). Slow and
-  # network-dependent (yfinance), so nightly / manual only — not on every push/PR.
+  # Run Python in Jupyter with recorded SDK requests and replayed Arena ticks.
+  # Nightly and manual only because market downloads are slow and network dependent.
   execute-notebooks:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -62,7 +61,69 @@ jobs:
       - name: Install published packages + runtime
         run: |
           pip install --upgrade convexpi-lab convexpi-arena
-          pip install nbclient nbformat ipykernel matplotlib pandas numpy scikit-learn yfinance
+          pip install nbclient nbformat ipykernel matplotlib pandas numpy scipy statsmodels scikit-learn yfinance websockets
           python -m ipykernel install --user --name python3
-      - name: Execute notebooks
-        run: python scripts/run_notebooks.py
+      - name: Execute Python notebooks and capture SDK requests
+        run: python scripts/run_notebooks.py --kernel python3 --capture-dir "$RUNNER_TEMP/requests"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/checkout@v4
+        with:
+          repository: convexpi/platform
+          path: checks/platform
+          sparse-checkout: web/lib
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: convexpi/lab
+          path: checks/lab
+          persist-credentials: false
+      - name: Validate all four Python submissions and grade them in Docker
+        env:
+          GRADER_DOCKER_IMAGE: convexpi-sandbox:local
+        run: |
+          # Install the grader only after the notebooks have used the published SDK.
+          pip install ./checks/lab
+          docker build -t "$GRADER_DOCKER_IMAGE" -f checks/lab/deploy/Dockerfile.sandbox checks/lab
+          python scripts/check_submissions.py "$RUNNER_TEMP/requests" --lab checks/lab --platform checks/platform
+
+  starter-kernels:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        kernel: [ir, julia-1.10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Jupyter and the public market client
+        run: |
+          pip install nbclient nbformat jupyter-client convexpi-lab
+          echo "RETICULATE_PYTHON=$(which python)" >> "$GITHUB_ENV"
+          echo "PYTHON=$(which python)" >> "$GITHUB_ENV"
+          echo "JUPYTER=$(which jupyter)" >> "$GITHUB_ENV"
+      - name: Install the R kernel and client
+        if: matrix.kernel == 'ir'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends r-base-core r-cran-irkernel r-cran-reticulate r-cran-jsonlite r-cran-httr r-cran-remotes
+          export R_LIBS_USER="$RUNNER_TEMP/r-packages"
+          mkdir -p "$R_LIBS_USER"
+          echo "R_LIBS_USER=$R_LIBS_USER" >> "$GITHUB_ENV"
+          Rscript -e 'IRkernel::installspec(user=TRUE); remotes::install_github("convexpi/convexpi-r", upgrade="never")'
+      - uses: julia-actions/setup-julia@v2
+        if: matrix.kernel == 'julia-1.10'
+        with:
+          version: '1.10'
+      - name: Install the Julia kernel
+        if: matrix.kernel == 'julia-1.10'
+        run: julia -e 'using Pkg; Pkg.add("IJulia"); Pkg.build("IJulia")'
+      - name: Exercise the starter on the public training panel
+        run: python scripts/run_notebooks.py --kernel "${{ matrix.kernel }}"

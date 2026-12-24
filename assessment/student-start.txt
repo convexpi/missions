@@ -1,0 +1,28 @@
+ConvexPi   /   Student packet   /   Mission 1   /   v1
+
+1. Open assignment.pdf to page one only. Write in answer-sheet.txt or on paper.
+   The printable route needs no software beyond a PDF reader. If you prefer
+   plain text, use assignment.md and wait to open practice/report.md.
+2. Decide which rule should win. Record your prediction before looking at
+   page two or running Part 6 of practice/notebook.ipynb.
+3. Open the report. Hand in your evidence through your class channel.
+   The sample was generated locally. It does not count as a classroom grade.
+4. For the next exercise open timing/assignment.md. Record your prediction
+   on timing/answer-sheet.txt, then use the browser link or run the script.
+
+Optional local reproduction
+Use Python 3.12 in a fresh environment. Install the pinned packages while
+online. From this extracted folder, after recording your prediction, run
+
+    python -m pip install -r practice/requirements.txt
+    python practice/reproduce.py practice/notebook.ipynb
+    python timing/timing.py
+
+Compare the first command's installation with the listed versions, the
+second command's output with practice/results.json and the third with your
+own timing hypothesis. The timing input contains daily percentage returns
+from the Kenneth French Data Library's 12 industry portfolios, April 2026
+snapshot. The script verifies the file against the exercise digest. Both scripts run offline after installation.
+For interactive work open the notebook in Jupyter or Colab. Keep SEND
+false. Follow your instructor's invitation for any private submission.
+The Colab install can change over time. Record package versions if results differ.

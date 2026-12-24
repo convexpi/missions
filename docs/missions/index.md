@@ -18,6 +18,8 @@ The notebooks live in `missions/` in the repo and can be opened in Google Colab 
 | 8 | [Cost of Trading](mission-08.md) | Optimal execution | Market impact vs. timing risk, Almgren-Chriss |
 | 9 | [Pairs Trading](mission-09.md) | Statistical arbitrage | Cointegration, mean reversion, spread trading |
 
+After Mission 1, complete [Lab exercise 2 on industry timing](timing.md). It uses fixed historical portfolios. Mission 2 remains the separate market-making exercise.
+
 ## Design principles
 
 - Each mission has a **known failure mode** that students are expected to encounter and diagnose.

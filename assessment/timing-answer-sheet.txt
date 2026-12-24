@@ -1,0 +1,30 @@
+ConvexPi | Lab exercise 2 | Industry timing v1
+
+Before you run the comparison
+
+Will shifting a monthly row produce identical daily returns to trading the next session?
+My prediction and reason:
+
+
+After the run
+
+File SHA-256 and date range:
+Trading sessions:
+What stayed fixed:
+A · Monthly shift, gross Sharpe:
+B · Next trading session, gross Sharpe:
+B minus A, rounded to three decimals:
+Days with different holdings:
+Days with different returns:
+First day A uses the April 30, 2000 target:
+
+Which positions differed on May 1? Explain the timing using both signal dates.
+
+
+Did the evidence support the hypothesis? Which implementation follows the rule and why?
+
+
+Describe one limitation and propose a follow-up test.
+
+
+Save a copy and hand it in through the course channel. Leave out account details.

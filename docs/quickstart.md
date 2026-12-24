@@ -1,128 +1,66 @@
 # Quickstart
 
-## Install
+## Run a practice grade
 
-The fastest path — install the published package:
-
-```bash
-pip install convexpi-lab      # imported as `convexpi`
-```
-
-Or work from source:
+Use a fresh Python 3.12 environment. This exercise needs no account or API key.
+The two published packages below work together for local practice.
 
 ```bash
-git clone https://github.com/convexpi/lab.git
-cd lab
-pip install -e .
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install convexpi-lab==0.3.0 convexpi-arena==0.2.0
 ```
 
-Prefer R or Julia? Everything below has an equivalent — see the
-[SDKs page](https://www.convexpi.ai/sdks) for the `convexpi` (R) and `ConvexPi.jl` (Julia) clients.
-
-## Run the Arena demo
-
-A 2000-tick in-process simulation with 13 background agents and a mid-session volatility shock:
-
-```bash
-python examples/arena_demo.py
-```
-
-## Run the Lab demo
-
-Generate a synthetic equity panel, plant alpha signals, and grade 6 strategies:
-
-```bash
-python examples/lab_demo.py
-```
-
-## Run the Arena server (local)
-
-The server lives in the [`arena`](https://github.com/convexpi/arena) repo (`pip install` it or clone it):
-
-```bash
-convexpi-server                            # WebSocket on :8765, health check on :8766
-convexpi-server --tick-interval 0.2       # fast classroom demo
-convexpi-server --admin-token secret      # enable instructor console
-```
-
-Watch the order book in a second terminal:
-
-```bash
-convexpi-viz
-```
-
-## Connect an agent
+Run this in Python. The first line of output should be 25 Arena ticks.
+The second shows how many daily returns were scored and the practice Sharpe.
 
 ```python
-from convexpi.arena import RemoteAgent
+from convexpi.arena import Market, NoiseTrader
+from convexpi.lab import Grader, LongShortRank, SyntheticMarket
 
-class MyAgent(RemoteAgent):
-    def on_tick(self, state):
-        if state.mid and state.position < 50:
-            return [self.limit('buy', round(state.mid) - 5, 5)]
-        return []
-
-MyAgent('alice').start()
+exchange = Market([NoiseTrader("student")], n_ticks=25).run()
+print(len(exchange.snapshots))
+report = Grader(SyntheticMarket(seed=42)).evaluate(LongShortRank("mom_1m"))
+print(len(report.oos_result.daily_returns), round(report.oos_sharpe, 3))
 ```
 
-## Grade a strategy directly
+Lab 0.3.0 scores 125 holdout returns here. The Lab 0.4.0 candidate scores
+377 with its default lab-v2 window. Keep the version and window in your notes.
+Seed 42 generates public practice data. Your classroom uses a separate market.
+Compare strategies within the same room and scoring window.
 
-```python
-import numpy as np
-from convexpi.lab import SyntheticMarket, Strategy, Grader
+## Take the next step
 
-market = SyntheticMarket(seed=42)
+- [Try the momentum strategy in Python, R or Julia](https://www.convexpi.ai/sdks).
+- [Join your class](https://www.convexpi.ai/classroom/join) using the instructor's invitation.
+  Confirm the room and assignment before submitting. Each submission creates an attempt.
+- If you have no room, continue locally. Try a different signal and write down
+  your prediction before looking at the score. Then explore
+  [when a research signal becomes observable](https://www.convexpi.ai/research/timing).
 
-class MyStrategy(Strategy):
-    def on_day(self, day, features, prices, portfolio):
-        # features: dict of {name: np.ndarray(n_stocks,)}
-        # Return target weights as np.ndarray(n_stocks,)
-        sig = features.get('mom_1m', np.zeros(len(prices)))
-        sig = np.nan_to_num(sig)
-        total = np.abs(sig).sum()
-        return sig / total if total > 0 else np.zeros(len(prices))
+## Run the candidate demos from source
 
-report = Grader(market).evaluate(MyStrategy())
-report.print()
-```
-
-Output includes IS/OOS Sharpe, overfitting ratio, max drawdown, annualized return, turnover, and a breakdown of which planted alphas were discovered.
-
-## Run the web app (local)
-
-The web application lives in the [`platform`](https://github.com/convexpi/platform) repo, under `web/`:
+Start in a separate environment in the parent directory of matching
+`lab`, `arena` and `convexpi` checkouts. The demo scripts live in their
+respective repositories. The Arena demo writes two CSV files in the working
+directory, so use an empty directory for its output.
 
 ```bash
-git clone https://github.com/convexpi/platform.git
-cd platform/web
-cp .env.local.example .env.local   # fill in Supabase credentials
-npm install
-npm run dev -- --port 3001
+python -m pip install ./lab ./arena './convexpi[server]'
+python lab/examples/lab_demo.py
+mkdir arena-output
+(cd arena-output && python ../arena/examples/arena_demo.py)
 ```
 
-Apply the database schema once in the Supabase SQL editor:
+For a live session on a trusted development machine, run `convexpi-server`.
+It listens on all interfaces by default. Check `http://127.0.0.1:8765/health`
+on the same port as the WebSocket. In a second terminal activate the same
+environment and run `convexpi-viz`. See the
+[Arena connection example](https://github.com/convexpi/arena#run-the-arena-server)
+for the agent code.
 
-```sql
--- paste contents of web/supabase/schema.sql
-```
+## For maintainers
 
-## Run the grader worker (local)
-
-```bash
-SUPABASE_URL=https://xxx.supabase.co \
-SUPABASE_SERVICE_KEY=eyJ... \
-MARKET_SEED=42 \
-python deploy/grader_worker.py
-```
-
-The worker polls Supabase for `pending` submissions, runs them in a subprocess sandbox, and writes grade reports back.
-
-## Run tests
-
-```bash
-# Python tests (in the lab repo)
-pytest tests/ -v
-
-# Web tests (in the platform repo)
-cd platform/web && npx vitest run
-```
+The [Platform release guide](https://github.com/convexpi/platform/blob/main/scripts/RELEASE.md)
+covers the database migration order, isolated grader, installation checks and
+recovery rehearsal. No hosted service credentials are needed for local practice.

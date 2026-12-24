@@ -1,6 +1,6 @@
 # Instructor Guide — Quantitative Finance Lab
 
-*ConvexPi platform, Fall 2026*
+Start with the [Mission 1 assignment](missions/mission-01.md), [student packet](https://www.convexpi.ai/course/mission-1/student.zip) and [instructor guide with rubric](https://www.convexpi.ai/course/mission-1/instructor.pdf). The paper exercise works without a classroom or network. Use a private room for a graded attempt only after the instructor rehearsal succeeds.
 
 ---
 
@@ -36,49 +36,49 @@ The nine missions scaffold students from first principles (overfitting) through 
 
 ---
 
+## Second assessed Lab exercise
+
+After Mission 1, allow 15–20 minutes for [industry momentum timing](missions/timing.md). Give learners the assignment link only. Use the [worked answer, rubric and five-person trial procedure](https://github.com/convexpi/missions/blob/main/assessment/industry-timing.md) after collecting their reports. Score the dated evidence and the limitation even if a learner initially predicted the wrong result.
+
+---
+
 ## Pre-Semester Checklist
 
-### 1. Supabase (database + auth)
-
-- [ ] Create a Supabase project at [supabase.com](https://supabase.com)
-- [ ] Run `web/supabase/schema.sql` in the SQL editor to create all tables
-- [ ] Copy the project URL and `anon` key into `web/.env.local`
-- [ ] Copy the `service_role` key for the grader worker
-
-### 2. Vercel (web app)
-
-- [ ] Import the repo into Vercel (or `vercel deploy` from `web/`)
-- [ ] Set environment variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_KEY`, `NEXT_PUBLIC_SENTRY_DSN` (optional), `DISCORD_WEBHOOK_URL` (optional)
-- [ ] Confirm the app loads at your Vercel URL
-
-### 3. Railway (Arena server + grader worker)
-
-- [ ] Deploy `Dockerfile` (Arena server) — set `ADMIN_TOKEN`, `PORT=8765`
-- [ ] Deploy `Dockerfile.grader` (grader worker) — set `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `MARKET_SEED`, `DISCORD_WEBHOOK_URL`
-- [ ] Confirm health check: `curl http://railway-url:8766/health`
-- [ ] Save the Arena WebSocket URL (`ws://railway-url:8765`) — students need this for Mission 2
-
-### 4. Classroom setup
-
-- [ ] Create a **cohort** on the platform (type: `classroom`, visibility: `private`)
-- [ ] Share the cohort invite link with students
-- [ ] Test a sample submission from a student account
-- [ ] Optionally: create a second cohort (type: `competition`) for graded Arena seasons
-
-### 5. Colab access (student machines)
-
-All mission notebooks have an "Open in Colab" badge. Verify:
-- [ ] The badge URLs point to the correct GitHub branch
-- [ ] `pip install convexpi-lab` succeeds in a fresh Colab session (R/Julia notebooks install their own client)
-- [ ] yfinance is available in Colab (Mission 5 needs it: `pip install yfinance`)
+- Download the packet before class. Print the assignment single-sided and keep the sample report separate until students record their prediction.
+- Decide whether this is paper practice, a notebook exercise or a private graded assignment. Verify the notebook version and keep its two submission switches off during practice.
+- For graded use, confirm that the platform operator has completed the [release checks](https://github.com/convexpi/platform/blob/main/scripts/RELEASE.md). Rehearse enrollment, a valid grade, a written explanation and an accurate export in a separate room.
+- Give students a private hand-in channel and explain the fallback. Record setup time and in-class assistance separately.
 
 ---
 
 ## Platform Features for Instructors
 
+### Mission 1 private assignment
+
+1. In **Dashboard → New classroom**, select **Assign Mission 1** before creating the room. Use a fresh classroom for each group. The room fixes its evaluation market at creation and links every official strategy to this assignment. Existing rooms keep their previous settings.
+2. Share the invitation with the class. Save any UTC dates, then open the room. Use **Preview as student** to check the form without submitting.
+3. Have students compare both frozen strategies locally with `SEND = False`. Ask them to record a prediction, the selected feature, how many variants they tried and the expected cost of turnover before viewing the practice holdout. Keep these notes with the notebook.
+4. Ask for one chosen strategy via the classroom editor or the Python notebook. For the notebook, run the room’s destination lines before 5A and verify the displayed address. Set the API key privately. Enable sending in only the chosen cell. Every scored revision adds an attempt.
+5. Ask students to write a response beside the saved report. They can explain a saved result after the room closes. Responses are visible to the student and room owner. Deleting a report removes the response.
+6. Open **Assignment progress** and download the private roster CSV. Each row represents one current student. Check failures and missing reports before assessing work. Counts of saved jobs, grades and explanations can decrease after deletion. Scored attempts include deleted results. Local practice never enters the roster.
+
+For this assignment, assess reproducible implementation (30%), validation design (25%), interpretation of uncertainty and costs (25%) and a justified follow-up experiment (20%). A negative hidden score can earn full credit. Read the explanation in the instructor view. The CSV omits prose and code.
+
+### Optional lesson observations
+
+Ask permission before observing. Explain the account link, timing, help log, categories, second exercise and when you will remove the records. Use **Rehearsal** for staff testing. Keep the private roster separate from observation downloads.
+
+1. Start the clock in **Observe lesson** when giving the task, before sign-up. Link the student once enrolled and before submission. Record the first obstacle and time each intervention. End the observation even if the learner leaves before signing up.
+2. Review the saved explanation for a plausible reason a strong training result could fail and one concrete next test. Record whether the student made a prediction before seeing results. The prediction can be wrong.
+3. If you offer [industry timing](missions/timing.md), record whether it was assigned or voluntary. After verifying the submitted comparison and explanation, enter the original hand-in time in UTC. Use **Not offered** for learners who received no opportunity. Use **Unknown** when evidence is missing.
+4. In **Review first obstacles and compare groups**, select your other Mission 1 classroom. Keep each group’s first-time starters in its own denominator. Look for a recurring obstacle before revising the lesson. Use a new room for a retest. Save the group totals privately, then erase observation records and downloads when the review ends.
+
+The proposed pilot targets are 80% opening a valid personal report unaided within 30 minutes, 70% providing both parts of the explanation and 50% completing the second exercise within 14 days when offered. These measures evaluate delivery and learning. They do not affect individual grades.
+
 ### Instructor Dashboard
 
-Navigate to `/dashboard/instructor/[cohort-slug]`. Shows:
+For a general classroom, open `/dashboard/instructor/[cohort-slug]` to review the following.
+
 - **Queue stats** — pending/running/failed submissions, members with no submission
 - **Student progress table** — submission count, best OOS Sharpe, alphas found, last status
 - **Submission log** — full history with IS/OOS Sharpe and overfitting ratio per submission
@@ -96,13 +96,13 @@ Suggested schedule:
 
 ### Per-Cohort Planted Alpha Config
 
-In the Supabase dashboard, set `cohorts.market_config` (JSONB) to override the default planted alphas:
+For a general classroom, configure `cohorts.market_config` before accepting any submissions. The Mission 1 assignment locks this setting. Here is a general classroom example.
 
 ```json
 {
   "planted_alphas": [
-    {"feature": "mom_1m",  "strength_bps": 8,  "start_day": 0},
-    {"feature": "val_bm",  "strength_bps": 3,  "start_day": 100}
+    {"feature": "mom_1m",  "strength_bps": 8,  "halflife_days": 20, "start_day": 0},
+    {"feature": "val_bm",  "strength_bps": 3,  "halflife_days": 60, "start_day": 100}
   ]
 }
 ```
@@ -115,7 +115,7 @@ The grader worker reads this at runtime. Use stronger alphas early in the semest
 
 ### Mission assignments (70% of grade)
 
-Each mission has a Jupyter notebook with clearly marked challenge sections. Assess on:
+Use the [Mission 1 criteria](#mission-1-private-assignment) for the private overfitting assignment. For other Lab missions, use the following general rubric.
 
 | Criterion | Weight | Description |
 |---|---|---|
@@ -140,17 +140,11 @@ Final mark-to-market PnL on Season 2 leaderboard, normalized:
 
 ### "My strategy has high IS Sharpe but fails OOS"
 
-This is the intended lesson of Mission 1. Point them to the overfitting ratio in the grade report. Common causes:
-- Too many features, too short a training window (p > n problem)
-- Grid search on IS data → optimistic selection bias
-- Using `val_bm` or `qual_roe` features that are very low-IC on this market's planted alphas
+Ask how many choices were made on training data, whether the same test period was used repeatedly and how much turnover cost. Compare the two Sharpe values and sample lengths. A ratio with a near-zero or negative denominator is difficult to interpret. One outcome cannot identify a cause.
 
 ### "The grader returned an error"
 
-Check the **submission log** in the instructor dashboard — errors are printed with full stack traces. Common causes:
-- Code uses `import` statements blocked by the sandbox (network, `os.system`, etc.)
-- Strategy returns a non-array signal or has the wrong shape
-- Runtime exception in `on_day()` method
+Check the status and report link before suggesting a retry. If a job is still running, use the paper report for discussion. For a failed job, review the visible error, strategy interface and output shape. Stop graded use if a completed job has no valid report. Ask the operator to reconcile it before any new attempt.
 
 ### "My Arena agent disconnects"
 

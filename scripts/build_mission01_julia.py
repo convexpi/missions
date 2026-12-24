@@ -231,7 +231,10 @@ Your strategy is a Julia function `on_day(day, features, prices, portfolio)` tha
 target weights. The grader runs it over the hidden holdout and reports your **OOS Sharpe**, plus
 which planted alphas you recovered.
 
-Create an API key at **convexpi.ai/settings/api-keys** (account menu → API keys) and set it below.
+Practice runs without an account. To submit, paste the printed function into your assigned
+room's editor and select the matching language. Each submission creates an attempt.
+For the SDK option, set `CONVEXPI_API_KEY` outside the notebook, enter your room slug
+below and uncomment only the attempt you want to send. Keep keys out of shared notebooks.
 
 ### 5A: Submit the grid-search "winner" (the overfit strategy)
 """))
@@ -257,15 +260,9 @@ println(overfit_code)
 '''))
 
 cells.append(code(r"""
-# Set your key once, then submit. Get one at https://www.convexpi.ai/settings/api-keys
-ENV["CONVEXPI_API_KEY"] = "cpk_..."    # <- your key
-if get(ENV, "CONVEXPI_API_KEY", "") != "cpk_..." && length(get(ENV, "CONVEXPI_API_KEY", "")) > 8
-    submit("overfit-gridsearch-julia", overfit_code)   # slug defaults to "demo-fall-2026"
-else
-    println("No CONVEXPI_API_KEY set. Either set it above and re-run, or paste the code")
-    println("printed in the previous cell into the web editor at")
-    println("https://www.convexpi.ai/compete/demo-fall-2026/submit")
-end
+# Optional. Choose your assigned room before enabling a graded attempt.
+room = ""
+# submit("overfit-gridsearch-julia", overfit_code; slug=room)
 """))
 
 cells.append(md(r"""
@@ -288,11 +285,8 @@ end
 """
 println(principled_code)
 
-if get(ENV, "CONVEXPI_API_KEY", "") != "cpk_..." && length(get(ENV, "CONVEXPI_API_KEY", "")) > 8
-    submit("principled-single-factor-julia", principled_code)
-else
-    println("\n(Set CONVEXPI_API_KEY above to submit, or paste into the web editor.)")
-end
+# Optional second attempt. Check your assignment's attempt limit first.
+# submit("principled-single-factor-julia", principled_code; slug=room)
 '''))
 
 cells.append(md(r"""

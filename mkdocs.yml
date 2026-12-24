@@ -56,6 +56,7 @@ nav:
   - Missions:
     - Overview: missions/index.md
     - "Mission 1: Overfitting Game": missions/mission-01.md
+    - "Lab exercise 2: Industry timing": missions/timing.md
     - "Mission 2: Market Maker": missions/mission-02.md
     - "Mission 3: Alpha Discovery": missions/mission-03.md
     - "Mission 4: Strategy Library": missions/mission-04.md

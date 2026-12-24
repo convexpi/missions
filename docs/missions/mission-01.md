@@ -1,52 +1,31 @@
-# Mission 1: The Overfitting Game
+# The Overfitting Game
 
-**Notebooks** — pick your language; the grader scores all three identically:
+**Mission 1 · Student assignment**
 
-| Language | Notebook |
-|---|---|
-| Python | `missions/mission_01_overfitting/notebook.ipynb` |
-| R | `missions/mission_01_overfitting/notebook_r.ipynb` |
-| Julia | `missions/mission_01_overfitting/notebook_julia.ipynb` |
+Will the winner of a search across 600 portfolios beat a simpler rule on unseen data?
 
-## Learning objectives
+## 1. Choose a route
 
-- Understand the difference between in-sample and out-of-sample performance
-- Experience the grid-search trap firsthand
-- Interpret a ConvexPi grade report
-- Build intuition for why the overfitting ratio matters more than IS Sharpe
+- **Python notebook.** Run Parts 0–5 of the [Mission 1 notebook](https://colab.research.google.com/github/convexpi/missions/blob/main/missions/mission_01_overfitting/notebook.ipynb) or use the copy in the [student packet](https://www.convexpi.ai/course/mission-1/student.zip). Keep both `SEND` switches false. Stop before Part 6.
+- **Paper or offline.** Use the [printable assignment](https://www.convexpi.ai/course/mission-1/assignment.pdf). Read the two rules below and keep page two covered. Use the answer sheet or plain paper.
 
-## The trap
+## 2. Make a prediction
 
-Students start with a simple strategy, then are invited to grid-search hyperparameters to maximize IS Sharpe. The IS Sharpe climbs. The OOS Sharpe does not. The grade report shows an overfitting ratio well below 0.70.
+Both rules rank the same 200 synthetic stocks every five sessions. Each invests half the portfolio long in the highest ranks and half short in the lowest. Split each side equally. Both pay 10 basis points per unit traded. Measure trading by summing absolute weight changes, including the initial trades.
 
-This is the lesson: **the grader is immune to in-sample optimization**. The hidden holdout data was never touched.
+| Rule | Selected using training data only |
+| --- | --- |
+| Grid winner | Maximize training Sharpe over 200 feature combinations for each of 10, 20 and 40 stocks per side. The winner in this sample holds 20 per side. |
+| Single feature | Screen 11 features for the highest average rank correlation with next-day returns. Hold 20 stocks per side. This rule also uses selection. |
 
-## Parts
+**Before the reveal**, write down which rule you expect to win and why. Record the search size for each rule, your chosen rule and which portfolio you expect to trade more. Predict the cost of changing total absolute weights by 0.50 at 10 basis points per unit.
 
-| Part | Task |
-|---|---|
-| 1. Setup | Install `convexpi`, load synthetic market |
-| 2. Explore | Plot price paths, return distributions, feature correlation matrix |
-| 3. Baseline | Single-feature z-score strategy, submit to grader |
-| 4. IC analysis | Compute Spearman rank IC per feature, identify which are informative |
-| 5. Grid-search trap | Exhaustively tune lookback, threshold, and feature selection |
-| 6. Submit | Compare IS vs OOS Sharpe; interpret overfitting_ratio |
-| 7. Challenges | Fix the overfit strategy; reach OOS Sharpe > 0.5 with ratio > 0.70 |
+## 3. Freeze your choice
 
-## Key metric: overfitting ratio
+Keep a copy of your chosen rule. For paper practice, describe how you would reproduce it from the training rankings. In a private assignment, use your instructor’s room and paste one frozen strategy from Part 5 into its editor. Each scored submission adds an attempt. If grading stalls, save the link and use the paper report while you wait.
 
-```
-overfitting_ratio = OOS Sharpe / IS Sharpe
-```
+## 4. Hand in your evidence
 
-A ratio above 0.70 means your strategy generalizes well. Below 0.30 means you fit the in-sample noise. The grade uses OOS Sharpe as the primary score.
+Now open Part 6 or page two. Submit your prediction, two score changes, cost calculation, interpretation and next test through the class channel. For a graded room, also explain your own saved result beside the report. Label practice and classroom evidence separately. Keep keys and invite codes private.
 
-## Grade report fields
-
-| Field | Meaning |
-|---|---|
-| `is_sharpe` | Annualized Sharpe on training data (untrusted) |
-| `oos_sharpe` | Annualized Sharpe on hidden holdout (the real grade) |
-| `overfitting_ratio` | `oos_sharpe / is_sharpe` — target > 0.70 |
-| `alphas_discovered` | How many planted signals your strategy loaded onto |
-| `total_alphas` | Total planted signals in this cohort's market |
+**Scoring** · Reproduction 30 points · Validation 25 · Interpretation 25 · Next test 20. Either prediction can earn full credit.

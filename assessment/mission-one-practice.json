@@ -1,0 +1,40 @@
+{
+  "practice_only": true,
+  "seed": 42,
+  "stocks": 200,
+  "price_days": 1000,
+  "trials": 600,
+  "features_screened": 11,
+  "feature": "mom_1m",
+  "cost_bps": 10,
+  "rebalance_days": 5,
+  "results": [
+    {
+      "strategy": "grid",
+      "is_sharpe": 1.4908846374380296,
+      "oos_sharpe": 1.2330480598990756,
+      "oos_max_dd": 0.02793924609454588,
+      "oos_days": 299,
+      "is_days": 447,
+      "annual_turnover": 48.04013377926422,
+      "top_k": 20
+    },
+    {
+      "strategy": "single",
+      "is_sharpe": 0.9980263583540708,
+      "oos_sharpe": -0.4719905163864016,
+      "oos_max_dd": 0.042688852719090585,
+      "oos_days": 299,
+      "is_days": 447,
+      "annual_turnover": 46.69163879598663,
+      "top_k": 20
+    }
+  ],
+  "packages": {
+    "convexpi-lab": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  }
+}
